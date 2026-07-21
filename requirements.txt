@@ -1,5 +1,30 @@
-langchain 
-langchain-groq 
+# Core
 streamlit
-python-dotenv
+groq
 pandas
+python-dotenv
+openpyxl          # Excel support
+
+# SQL databases
+pymysql           # MySQL
+psycopg2-binary   # PostgreSQL + CockroachDB
+pymssql           # MSSQL
+oracledb          # Oracle
+
+# Cloud data warehouses
+google-cloud-bigquery
+google-auth
+snowflake-connector-python
+
+# NoSQL
+pymongo           # MongoDB
+redis             # Redis
+boto3             # DynamoDB
+cassandra-driver  # Cassandra
+
+# Search & Graph
+elasticsearch     # Elasticsearch
+neo4j             # Neo4j
+
+# Cloud SQLite
+# libsql-experimental  # Turso — requires C++ Build Tools on Windows, install separately if needed
