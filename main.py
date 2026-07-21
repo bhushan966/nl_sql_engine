@@ -22,8 +22,8 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    .main-title { font-size:2.2rem; font-weight:700; color:white; margin-bottom:0.2rem; }
-    .subtitle   { font-size:1rem; color:#aaa; margin-bottom:2rem; }
+    .main-title { font-size:2.8rem; font-weight:700; color:white; margin-bottom:0.3rem; text-align:center; }
+    .subtitle   { font-size:1.1rem; color:#aaa; margin-bottom:2rem; text-align:center; }
     .result-meta{ font-size:0.85rem; color:#888; margin-bottom:0.5rem; }
     .error-box  { background:#fff0f0; border-left:4px solid #ff4b4b; padding:0.8rem 1rem; border-radius:6px; color:#cc0000; }
     .success-box{ background:#f0fff4; border-left:4px solid #00cc66; padding:0.8rem 1rem; border-radius:6px; color:#006633; }
@@ -332,8 +332,8 @@ with st.sidebar:
 # ─────────────────────────────────────────────
 # MAIN UI
 # ─────────────────────────────────────────────
-st.markdown('<div class="main-title">🗄️ QueryMind — Natural Language → DB Engine</div>', unsafe_allow_html=True)
-st.markdown('<div class="subtitle">Connect any database · Ask in plain English · Get results instantly</div>', unsafe_allow_html=True)
+st.markdown('<div class="main-title">QueryMind</div>', unsafe_allow_html=True)
+st.markdown('<div class="subtitle">Natural Language → DB Engine · Connect any database · Ask in plain English · Get results instantly</div>', unsafe_allow_html=True)
 
 if st.session_state.db_type == "SQLite" and st.session_state.db_config.get("path") == "ecommerce.db":
     st.info("🎯 You're using the demo database. Connect your own DB from the sidebar anytime.")
