@@ -147,3 +147,10 @@ To improve speed for repeated or similar queries I would introduce semantic quer
 - GitHub: [@bhushan966](https://github.com/bhushan966)
 
 ---
+## 📄 License
+Copyright (c) 2026 QueryMind. All Rights Reserved.
+
+This project is proprietary software. Viewing the source code
+is permitted for evaluation purposes only. Copying, modifying,
+distributing, or using this code for commercial purposes without
+explicit written permission from the author is strictly prohibited.
