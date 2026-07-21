@@ -147,7 +147,3 @@ To improve speed for repeated or similar queries I would introduce semantic quer
 - GitHub: [@bhushan966](https://github.com/bhushan966)
 
 ---
-
-## 📄 License
-
-MIT License — free to use and modify.
