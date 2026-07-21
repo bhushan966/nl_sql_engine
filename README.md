@@ -1,27 +1,66 @@
-# 🗄️ Natural Language → SQL Engine
+# 🗄️ QueryMind — Natural Language to Database Engine
 
-A Streamlit app that converts plain English questions into SQL queries, executes them against a real SQLite database, and displays results — all in one interface.
+> Ask your database anything in plain English. QueryMind generates the query, executes it, and returns results instantly — no SQL knowledge required.
+
+
+## 🚀 Live Demo
+👉 [querymind.streamlit.app](https://querymind.streamlit.app)
 
 ---
 
-## 🚀 Run Locally
+## ✨ What It Does
 
-### 1. Clone and setup
+1. **Connect** any database from the sidebar
+2. **Describe** what data you want in plain English
+3. **See** the generated SQL / NoSQL query
+4. **Edit** the query if needed
+5. **Execute** and view results instantly
+6. **Download** results as CSV
+
+---
+
+## 🗃️ Supported Databases (15+)
+
+| Category | Databases |
+|---|---|
+| SQL | SQLite, MySQL, PostgreSQL, MSSQL, Oracle, CockroachDB |
+| Cloud Data Warehouses | BigQuery, Snowflake |
+| NoSQL | MongoDB, Redis, DynamoDB, Cassandra |
+| Search & Graph | Elasticsearch, Neo4j |
+| File Upload | CSV, Excel |
+
+---
+
+## 🛠️ Tech Stack
+
+| Tool | Purpose |
+|---|---|
+| **Streamlit** | UI framework |
+| **Groq API (openai/gpt-oss-20b)** | Natural language → query generation |
+| **SQLite** | Default demo database |
+| **Pandas** | Results display and CSV export |
+| **python-dotenv** | Environment variable management |
+
+---
+
+## 📦 Run Locally
+
+### 1. Clone the repo
 ```bash
-git clone <your-repo-url>
-cd nl_sql_engine
+git clone https://github.com/bhushan966/QueryMind.git
+cd QueryMind
 ```
 
 ### 2. Create virtual environment
 ```bash
-python -m venv .venv
-source .venv/bin/activate        # Mac/Linux
-.venv\Scripts\activate           # Windows
+uv venv
+.venv\Scripts\activate   # Windows
+source .venv/bin/activate # Mac/Linux
 ```
 
 ### 3. Install dependencies
 ```bash
-pip install -r requirements.txt
+uv add -r requirements.txt
 ```
 
 ### 4. Add your API key
@@ -35,25 +74,13 @@ GROQ_API_KEY=your_groq_api_key_here
 streamlit run main.py
 ```
 
-The database is created and seeded automatically on first run. Open http://localhost:8501
+Open http://localhost:8501 — the demo database loads automatically.
 
 ---
 
-## 🛠️ Technologies Used
+## 🗃️ Demo Database Schema
 
-| Tool | Why |
-|------|-----|
-| **Streamlit** | Fastest way to build interactive data apps in Python — no frontend code needed |
-| **SQLite** | Zero-setup file-based database, perfect for local development |
-| **Groq API (LLaMA 3 70B)** | Ultra-fast LLM inference for NL→SQL generation |
-| **Pandas** | Clean tabular display and CSV export |
-| **python-dotenv** | Secure API key management |
-
----
-
-## 🗃️ Database Schema
-
-**E-commerce schema with 3 tables and 260+ rows total:**
+Pre-seeded e-commerce SQLite database with 3 tables and 260+ rows:
 
 ```sql
 customers (customer_id, name, email, city, country, created_at)
@@ -61,61 +88,66 @@ products  (product_id, name, category, price, stock_quantity, created_at)
 orders    (order_id, customer_id, product_id, quantity, order_total, status, order_date)
 ```
 
-**Why this schema:**
-- Realistic relationships (orders link customers to products)
-- Supports both simple lookups and complex analytical queries (JOINs, GROUP BY, aggregations)
-- Covers common real-world query patterns
-
----
-
-## ✅ Features
-
-- **NL → SQL**: Plain English → SQL via LLaMA 3 70B on Groq
-- **Editable SQL**: Modify generated query before running
-- **Results table**: Paginated, with row count indicator
-- **Query history**: Click any past query to reload it
-- **Schema explorer**: Sidebar showing all tables, columns, and row counts
-- **CSV export**: Download any result set
-- **Edge case handling**:
-  - Mutation queries blocked (INSERT, UPDATE, DELETE, DROP)
-  - Empty input blocked with helpful message
-  - Missing table/column errors shown in plain English
-  - Zero-row results handled gracefully
-
----
-
-## ⚡ Query Speed & Caching (Bonus)
-
-To improve speed for repeated or similar queries, I would introduce **semantic query caching**:
-
-1. **Exact match cache**: Hash the natural language input → store (sql, result) in Redis or a local dict. If the same question is asked again, return instantly without hitting Groq or SQLite.
-
-2. **Semantic cache**: Embed the NL query using a sentence transformer. For new queries, check cosine similarity against cached queries. If similarity > 0.92, return the cached SQL — avoiding a Groq API call entirely.
-
-3. **Result TTL**: Cache results with a time-to-live (e.g. 5 minutes) so frequently-run queries don't hit SQLite every time, but data doesn't go stale.
-
-**Trade-offs**: Caching adds memory overhead and complexity. Semantic caching can return slightly wrong SQL for queries that look similar but differ in intent. TTL-based caching may serve stale results if the underlying data changes frequently. For a read-heavy analytics tool like this one, the speed gains far outweigh these trade-offs.
+**Try these queries on the demo:**
+- `List all customers from Mumbai`
+- `Show top 5 customers by total spend`
+- `How many products are out of stock?`
+- `Show all orders placed in the last 30 days`
+- `Which product category has the highest average price?`
 
 ---
 
 ## 📁 Project Structure
 
 ```
-nl_sql_engine/
+QueryMind/
 ├── main.py          # Streamlit UI
-├── database.py      # SQLite setup, seeding, query execution
-├── llm.py           # Groq NL→SQL generation
+├── database.py      # DB connections, schema extraction, query execution
+├── llm.py           # Groq LLM — natural language → query generation
 ├── requirements.txt
-├── .env             # GROQ_API_KEY (not committed)
+├── .env             # API keys (never committed)
 └── README.md
 ```
 
 ---
 
-## 💡 Assumptions & Trade-offs
+## ⚡ Query Speed & Caching
 
-- Used SQLite over PostgreSQL for zero-setup local development
-- LLaMA 3 70B chosen over 8B for better SQL accuracy on complex queries
-- Temperature set to 0.1 for deterministic SQL generation
-- Queries are limited to 100 rows by default to prevent UI overload
-- Only SELECT queries are permitted — mutations are blocked at both LLM prompt and execution level
+To improve speed for repeated or similar queries I would introduce semantic query caching:
+
+1. **Exact match cache** — hash the NL input, store (sql, result) in Redis. Same question = instant response.
+2. **Semantic cache** — embed NL query using sentence transformers, check cosine similarity against cached queries. Similarity > 0.92 = return cached SQL without hitting Groq.
+3. **Result TTL** — cache results with a time-to-live (5 minutes) so frequent queries skip SQLite entirely.
+
+**Trade-offs:** Caching adds memory overhead. Semantic caching can return slightly wrong SQL for similar-but-different queries. TTL caching may serve stale results if data changes frequently. For a read-heavy analytics tool, the speed gains outweigh these trade-offs.
+
+---
+
+## 🔒 Security
+
+- Only `SELECT` queries are permitted — mutations (INSERT, UPDATE, DELETE, DROP) are blocked at both prompt and execution level
+- API keys stored in `.env` locally and Streamlit Secrets in production
+- Database credentials never logged or stored permanently
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] User authentication
+- [ ] Query result caching
+- [ ] Natural language error explanation
+- [ ] Multi-user support
+- [ ] Usage analytics dashboard
+
+---
+
+## 👨‍💻 Author
+
+**Bhushan** — Junior AI/ML Engineer
+- GitHub: [@bhushan966](https://github.com/bhushan966)
+
+---
+
+## 📄 License
+
+MIT License — free to use and modify.
