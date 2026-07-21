@@ -2,10 +2,8 @@
 
 > Ask your database anything in plain English. QueryMind generates the query, executes it, and returns results instantly — no SQL knowledge required.
 
-
 ## 🚀 Live Demo
-👉 [querymind.streamlit.app](https://querymind.streamlit.app)
-
+👉 [querymindnl2db.streamlit.app](https://querymindnl2db.streamlit.app)
 ---
 
 ## ✨ What It Does
