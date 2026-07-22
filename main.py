@@ -43,6 +43,8 @@ for k, v in {
     "csv_tables": {},
     "_query_count": 0,
     "just_connected": False,
+    "query_count": 0,
+    "query_limit": 5,
 }.items():
     if k not in st.session_state:
         st.session_state[k] = v
@@ -380,8 +382,16 @@ with st.form(key="query_form", clear_on_submit=False):
     )
     gen_btn = st.form_submit_button("⚡ Generate Query", type="primary")
 
+remaining = st.session_state.query_limit - st.session_state.query_count
+if remaining > 0:
+    st.caption(f"🔢 {remaining} free queries remaining")
+else:
+    st.caption("🔢 0 free queries remaining")
+
 if gen_btn:
-    if not nl_input or len(nl_input.strip()) < 5:
+    if st.session_state.query_count >= st.session_state.query_limit:
+        st.warning("⚠️ You've used all 5 free queries. Contact **bhushankhaire05@gmail.com** to get full access.")
+    elif not nl_input or len(nl_input.strip()) < 5:
         st.warning("⚠️ Please describe what data you need.")
     elif not st.session_state.schema_info:
         st.warning("⚠️ Connect a database first.")
@@ -394,7 +404,7 @@ if gen_btn:
             st.session_state.current_nl = nl_input
             st.session_state.current_sql = res["query"]
             st.session_state.current_result = None
-            # st.session_state._query_count += 1  # resets text area on rerun
+            st.session_state.query_count += 1  # ← increment counter
             st.rerun()
 
 # ── Generated query (editable) ────────────────
