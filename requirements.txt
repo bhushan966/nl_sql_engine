@@ -26,5 +26,7 @@ cassandra-driver  # Cassandra
 elasticsearch     # Elasticsearch
 neo4j             # Neo4j
 
+psycopg2-binary
+
 # Cloud SQLite
 # libsql-experimental  # Turso — requires C++ Build Tools on Windows, install separately if needed
