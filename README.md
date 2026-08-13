@@ -1,17 +1,28 @@
 # 🗄️ QueryMind — Natural Language to Database Engine
 
-> Ask your database anything in plain English. QueryMind generates the query, executes it, and returns results instantly — no SQL knowledge required.
+> Ask your database anything in plain English. QueryMind generates the query, executes it, and returns results instantly — no SQL knowledge needed to get started, and for power users, every generated query is fully editable before execution.
+
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.x-red)
+![Groq](https://img.shields.io/badge/LLM-Groq%20API-orange)
+![Databases](https://img.shields.io/badge/Databases-15+-green)
+![License](https://img.shields.io/badge/License-Proprietary-red)
+
+---
 
 ## 🚀 Live Demo
 👉 [querymindnl2db.streamlit.app](https://querymindnl2db.streamlit.app)
+
+> ✨ Try the demo instantly — no sign up, no setup. A pre-seeded e-commerce database loads automatically.
+
 ---
 
 ## ✨ What It Does
 
 1. **Connect** any database from the sidebar
 2. **Describe** what data you want in plain English
-3. **See** the generated SQL / NoSQL query
-4. **Edit** the query if needed
+3. **See** the generated SQL / NoSQL / Cypher query
+4. **Edit** the query if needed before running
 5. **Execute** and view results instantly
 6. **Download** results as CSV
 
@@ -27,6 +38,29 @@
 | Search & Graph | Elasticsearch, Neo4j |
 | File Upload | CSV, Excel |
 
+### ☁️ Cloud PostgreSQL Support
+QueryMind works with any cloud-hosted PostgreSQL including:
+- **Neon** — neon.tech
+- **Supabase** — supabase.com
+- **Railway** — railway.app
+- **AWS RDS** — aws.amazon.com/rds
+- **Google Cloud SQL** — cloud.google.com
+
+---
+
+## ✅ Features
+
+- 🔤 Natural language to SQL / NoSQL / Cypher / Redis commands
+- ✏️ Editable generated queries before execution
+- 📊 Results table with row count
+- ⬇️ CSV export
+- 🗂️ Schema explorer — see all tables and columns
+- 🕘 Query history — click any past query to reload
+- 🔌 Connect / Disconnect database
+- 🔒 Mutation queries blocked (INSERT, UPDATE, DELETE, DROP)
+- 📁 CSV and SQLite file upload with auto-clear on file removal
+- 🔢 5 free queries per session
+
 ---
 
 ## 🛠️ Tech Stack
@@ -38,6 +72,10 @@
 | **SQLite** | Default demo database |
 | **Pandas** | Results display and CSV export |
 | **python-dotenv** | Environment variable management |
+| **psycopg2-binary** | PostgreSQL connection |
+| **pymongo** | MongoDB connection |
+| **redis** | Redis connection |
+| **boto3** | DynamoDB connection |
 
 ---
 
@@ -115,7 +153,7 @@ To improve speed for repeated or similar queries I would introduce semantic quer
 
 1. **Exact match cache** — hash the NL input, store (sql, result) in Redis. Same question = instant response.
 2. **Semantic cache** — embed NL query using sentence transformers, check cosine similarity against cached queries. Similarity > 0.92 = return cached SQL without hitting Groq.
-3. **Result TTL** — cache results with a time-to-live (5 minutes) so frequent queries skip SQLite entirely.
+3. **Result TTL** — cache results with a time-to-live (5 minutes) so frequent queries skip the database entirely.
 
 **Trade-offs:** Caching adds memory overhead. Semantic caching can return slightly wrong SQL for similar-but-different queries. TTL caching may serve stale results if data changes frequently. For a read-heavy analytics tool, the speed gains outweigh these trade-offs.
 
@@ -123,9 +161,10 @@ To improve speed for repeated or similar queries I would introduce semantic quer
 
 ## 🔒 Security
 
-- Only `SELECT` queries are permitted — mutations (INSERT, UPDATE, DELETE, DROP) are blocked at both prompt and execution level
+- Only `SELECT` queries permitted — mutations (INSERT, UPDATE, DELETE, DROP) blocked at both prompt and execution level
 - API keys stored in `.env` locally and Streamlit Secrets in production
 - Database credentials never logged or stored permanently
+- 5 free queries per session to prevent abuse
 
 ---
 
@@ -136,6 +175,7 @@ To improve speed for repeated or similar queries I would introduce semantic quer
 - [ ] Natural language error explanation
 - [ ] Multi-user support
 - [ ] Usage analytics dashboard
+- [ ] Self-serve pricing and payments
 
 ---
 
@@ -143,8 +183,10 @@ To improve speed for repeated or similar queries I would introduce semantic quer
 
 **Bhushan** — Junior AI/ML Engineer
 - GitHub: [@bhushan966](https://github.com/bhushan966)
+- LinkedIn: [Connect with me](https://www.linkedin.com/in/bhushan-khaire-b12b4923a/)
 
 ---
+
 ## 📄 License
 Copyright (c) 2026 QueryMind. All Rights Reserved.
 
